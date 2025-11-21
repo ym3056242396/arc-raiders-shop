@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "name": "传奇武器",
+    "price": 999.99,
+    "category": "weapon",
+    "icon": "/static/images/item1.png",
+    "description": "强大的传奇武器",
+    "sales": [
+      {
+        "date": "2024-01-01",
+        "price": 950,
+        "volume": 10
+      },
+      {
+        "date": "2024-01-02",
+        "price": 980,
+        "volume": 15
+      },
+      {
+        "date": "2024-01-03",
+        "price": 999,
+        "volume": 8
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "史诗护甲",
+    "price": 599.99,
+    "category": "armor",
+    "icon": "/static/images/item2.png",
+    "description": "坚固的史诗护甲",
+    "sales": [
+      {
+        "date": "2024-01-01",
+        "price": 580,
+        "volume": 20
+      },
+      {
+        "date": "2024-01-02",
+        "price": 590,
+        "volume": 25
+      },
+      {
+        "date": "2024-01-03",
+        "price": 599,
+        "volume": 18
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "稀有饰品",
+    "price": 299.99,
+    "category": "accessory",
+    "icon": "/static/images/item3.png",
+    "description": "精美的稀有饰品",
+    "sales": [
+      {
+        "date": "2024-01-01",
+        "price": 290,
+        "volume": 30
+      },
+      {
+        "date": "2024-01-02",
+        "price": 295,
+        "volume": 35
+      },
+      {
+        "date": "2024-01-03",
+        "price": 299,
+        "volume": 28
+      }
+    ]
+  }
+]

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARC Raiders Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- 左侧菜单栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="avatar-container" id="avatarBtn">
+                    <img src="/static/images/default-avatar.png" alt="头像" class="avatar-img" id="avatarImg">
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item" data-page="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">首页</span>
+                </a>
+                <a href="#" class="nav-item" data-page="trading">
+                    <span class="nav-icon">💼</span>
+                    <span class="nav-text">交易板</span>
+                </a>
+                <a href="#" class="nav-item" data-page="favorites">
+                    <span class="nav-icon">⭐</span>
+                    <span class="nav-text">收藏栏</span>
+                </a>
+                <a href="#" class="nav-item" data-page="cart">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">购物车</span>
+                </a>
+                <a href="#" class="nav-item" data-page="chat">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">聊天室</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-row">
+                    <button class="nav-item" id="settingsBtn">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">设置</span>
+                    </button>
+                    <button class="nav-item" id="logoutBtn">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">退出</span>
+                    </button>
+                </div>
+                <button class="nav-item" id="toggleSidebar">
+                    <span class="nav-icon" id="toggleIcon">☰</span>
+                    <span class="nav-text" id="toggleText">收起</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <div class="page" id="homePage">
+                <div class="home-banner">
+                    <h1>欢迎使用 ARC Raiders Shop 平台</h1>
+                    <div class="home-buttons">
+                        <button class="home-btn" data-page="trading">交易板</button>
+                        <button class="home-btn" data-page="favorites">收藏栏</button>
+                        <button class="home-btn" data-page="cart">购物车</button>
+                        <button class="home-btn" data-page="chat">聊天室</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 交易板页面 -->
+            <div class="page" id="tradingPage" style="display: none;">
+                <div class="page-header">
+                    <h2>交易板</h2>
+                    <div class="filter-group">
+                        <label><input type="checkbox" value="weapon" class="category-filter"> 武器</label>
+                        <label><input type="checkbox" value="armor" class="category-filter"> 护甲</label>
+                        <label><input type="checkbox" value="accessory" class="category-filter"> 饰品</label>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>图标</th>
+                                <th>名称</th>
+                                <th>价格</th>
+                                <th>分类</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tradingTableBody">
+                        </tbody>
+                    </table>
+                    <div class="pagination" id="tradingPagination"></div>
+                </div>
+            </div>
+            
+            <!-- 收藏栏页面 -->
+            <div class="page" id="favoritesPage" style="display: none;">
+                <div class="page-header">
+                    <h2>收藏栏</h2>
+                    <input type="text" id="favoritesSearch" placeholder="搜索收藏物品..." class="search-input">
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>图标</th>
+                                <th>名称</th>
+                                <th>价格</th>
+                                <th>分类</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="favoritesTableBody">
+                        </tbody>
+                    </table>
+                    <div class="pagination" id="favoritesPagination"></div>
+                </div>
+            </div>
+            
+            <!-- 购物车页面 -->
+            <div class="page" id="cartPage" style="display: none;">
+                <div class="page-header">
+                    <h2>购物车</h2>
+                    <div class="cart-actions">
+                        <button class="btn btn-primary" id="selectAllBtn">全选</button>
+                        <button class="btn btn-danger" id="clearCartBtn">清空</button>
+                        <button class="btn btn-success" id="buyAllBtn">一键购买</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="selectAllCheckbox"></th>
+                                <th>图标</th>
+                                <th>名称</th>
+                                <th>单价</th>
+                                <th>数量</th>
+                                <th>小计</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartTableBody">
+                        </tbody>
+                    </table>
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            总计: <span id="cartTotal">¥0.00</span>
+                        </div>
+                        <button class="btn btn-primary btn-large" id="checkoutBtn">结算</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 聊天室页面 -->
+            <div class="page" id="chatPage" style="display: none;">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="输入消息..." class="chat-input">
+                        <button id="sendBtn" class="btn btn-primary">发送</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 个人详情弹框 -->
+    <div class="modal" id="profileModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="closeProfileModal">&times;</span>
+            <h2>个人详情</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>头像</label>
+                    <div class="avatar-upload">
+                        <img src="/static/images/default-avatar.png" alt="头像" id="profileAvatarImg">
+                        <input type="file" id="avatarFile" accept="image/*">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="profileUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>账号</label>
+                    <input type="text" id="profileAccount" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="profilePassword" placeholder="留空则不修改">
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="profileEmail" required>
+                </div>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 道具详情弹框 -->
+    <div class="modal" id="itemDetailModal" style="display: none;">
+        <div class="modal-content modal-large">
+            <span class="close" id="closeItemModal">&times;</span>
+            <h2 id="itemDetailTitle">道具详情</h2>
+            <div id="itemDetailContent"></div>
+            <div class="chart-container">
+                <canvas id="itemChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 支付弹框 -->
+    <div class="modal" id="paymentModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="closePaymentModal">&times;</span>
+            <h2>选择支付方式</h2>
+            <div class="payment-options">
+                <button class="payment-btn" data-type="alipay">支付宝</button>
+                <button class="payment-btn" data-type="wechat">微信支付</button>
+                <button class="payment-btn" data-type="paypal">PayPal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 设置弹框 -->
+    <div class="modal" id="settingsModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" id="closeSettingsModal">&times;</span>
+            <h2>设置</h2>
+            <div class="form-group">
+                <label>主题模式</label>
+                <div class="theme-options">
+                    <button class="theme-btn" data-theme="light">白天模式</button>
+                    <button class="theme-btn" data-theme="dark">黑夜模式</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
