@@ -20,18 +20,15 @@ document.addEventListener('DOMContentLoaded', function() {
             const data = await response.json();
             
             if (data.success) {
-                messageDiv.textContent = data.message;
-                messageDiv.className = 'message success';
+                showToast(data.message, 'success');
                 setTimeout(() => {
                     window.location.href = '/';
-                }, 1000);
+                }, 1500);
             } else {
-                messageDiv.textContent = data.message;
-                messageDiv.className = 'message error';
+                showToast(data.message, 'error');
             }
         } catch (error) {
-            messageDiv.textContent = '登录失败，请稍后重试';
-            messageDiv.className = 'message error';
+            showToast('登录失败，请稍后重试', 'error');
         }
     });
 });

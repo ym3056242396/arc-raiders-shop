@@ -207,15 +207,15 @@ async function updateProfile(formData) {
         const data = await response.json();
         
         if (data.success) {
-            alert('更新成功');
+            showToast('更新成功', 'success');
             document.getElementById('profileModal').style.display = 'none';
             await loadUserProfile();
         } else {
-            alert('更新失败: ' + data.message);
+            showToast('更新失败: ' + data.message, 'error');
         }
     } catch (error) {
         console.error('更新失败:', error);
-        alert('更新失败，请稍后重试');
+        showToast('更新失败，请稍后重试', 'error');
     }
 }
 
@@ -272,15 +272,18 @@ function setTheme(theme) {
 function initLogout() {
     const logoutBtn = document.getElementById('logoutBtn');
     
-    logoutBtn.addEventListener('click', function() {
-        if (confirm('确定要退出登录吗？')) {
+    logoutBtn.addEventListener('click', async function() {
+        const confirmed = await showConfirm('确定要退出登录吗？', '退出登录', '确定', '取消');
+        if (confirmed) {
             // 调用后端退出接口
             fetch('/logout', {
                 method: 'GET',
                 credentials: 'include'
             }).then(() => {
-                // 跳转到登录页面
-                window.location.href = '/login';
+                showToast('已退出登录', 'success');
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 500);
             }).catch(error => {
                 console.error('退出失败:', error);
                 // 即使请求失败也跳转到登录页
@@ -299,27 +302,79 @@ function initTrading() {
             loadTradingItems();
         });
     });
+    
+    // 搜索功能
+    const searchInput = document.getElementById('tradingSearch');
+    let searchTimeout;
+    searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            currentTradingPage = 1;
+            loadTradingItems();
+        }, 500); // 防抖，500ms 后执行
+    });
 }
 
 async function loadTradingItems(page = currentTradingPage) {
+    // 显示加载状态
+    const loadingEl = document.getElementById('tradingLoading');
+    const errorEl = document.getElementById('tradingError');
+    const tableEl = document.getElementById('tradingTable');
+    
+    loadingEl.style.display = 'block';
+    errorEl.style.display = 'none';
+    tableEl.style.display = 'none';
+    
+    // 获取筛选条件
     const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked'))
         .map(cb => cb.value);
+    const searchKeyword = document.getElementById('tradingSearch').value.trim();
     
-    let url = `/api/items?page=${page}&per_page=10`;
+    // 构建请求 URL
+    const params = new URLSearchParams({
+        page: page,
+        per_page: 10
+    });
+    
+    // 添加分类筛选（支持多个分类）
     if (selectedCategories.length > 0) {
-        url += '&category=' + selectedCategories[0]; // 简化处理，只取第一个
+        selectedCategories.forEach(category => {
+            params.append('category', category);
+        });
+    }
+    
+    // 添加搜索关键词
+    if (searchKeyword) {
+        params.append('search', searchKeyword);
     }
     
     try {
-        const response = await fetch(url);
+        const response = await fetch(`/api/items?${params.toString()}`);
         const data = await response.json();
         
+        loadingEl.style.display = 'none';
+        
         if (data.success) {
+            tableEl.style.display = 'table';
             renderTradingTable(data.data);
             renderPagination('tradingPagination', data.page, Math.ceil(data.total / data.per_page), loadTradingItems);
+            
+            // 如果没有数据，显示提示
+            if (data.data.length === 0) {
+                const tbody = document.getElementById('tradingTableBody');
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: var(--text-color);">暂无商品数据</td></tr>';
+            }
+        } else {
+            errorEl.textContent = data.message || '加载失败，请稍后重试';
+            errorEl.style.display = 'block';
+            showToast(data.message || '加载商品列表失败', 'error');
         }
     } catch (error) {
         console.error('加载交易板失败:', error);
+        loadingEl.style.display = 'none';
+        errorEl.textContent = '网络错误，请检查网络连接后重试';
+        errorEl.style.display = 'block';
+        showToast('加载商品列表失败，请稍后重试', 'error');
     }
 }
 
@@ -454,9 +509,10 @@ async function addToFavorites(itemId) {
         });
         
         const data = await response.json();
-        alert(data.message);
+        showToast(data.message, data.success ? 'success' : 'error');
     } catch (error) {
         console.error('收藏失败:', error);
+        showToast('收藏失败，请稍后重试', 'error');
     }
 }
 
@@ -471,9 +527,10 @@ async function addToCart(itemId) {
         });
         
         const data = await response.json();
-        alert(data.message);
+        showToast(data.message, data.success ? 'success' : 'error');
     } catch (error) {
         console.error('加入购物车失败:', error);
+        showToast('加入购物车失败，请稍后重试', 'error');
     }
 }
 
@@ -551,10 +608,11 @@ async function removeFromFavorites(itemId) {
         });
         
         const data = await response.json();
-        alert(data.message);
+        showToast(data.message, data.success ? 'success' : 'error');
         loadFavorites();
     } catch (error) {
         console.error('取消收藏失败:', error);
+        showToast('取消收藏失败，请稍后重试', 'error');
     }
 }
 
@@ -573,8 +631,9 @@ function initCart() {
         document.getElementById('selectAllCheckbox').dispatchEvent(new Event('change'));
     });
     
-    document.getElementById('clearCartBtn').addEventListener('click', function() {
-        if (confirm('确定要清空购物车吗？')) {
+    document.getElementById('clearCartBtn').addEventListener('click', async function() {
+        const confirmed = await showConfirm('确定要清空购物车吗？', '清空购物车', '确定', '取消');
+        if (confirmed) {
             clearCart();
         }
     });
@@ -582,7 +641,7 @@ function initCart() {
     document.getElementById('buyAllBtn').addEventListener('click', function() {
         const selected = document.querySelectorAll('#cartTableBody input[type="checkbox"]:checked');
         if (selected.length === 0) {
-            alert('请选择要购买的商品');
+            showToast('请选择要购买的商品', 'warning');
             return;
         }
         calculateTotal();
@@ -592,7 +651,7 @@ function initCart() {
     document.getElementById('checkoutBtn').addEventListener('click', function() {
         const total = calculateTotal();
         if (total === 0) {
-            alert('请选择要购买的商品');
+            showToast('请选择要购买的商品', 'warning');
             return;
         }
         showPaymentModal(total);
@@ -751,7 +810,7 @@ async function processPayment(type, amount) {
         });
         
         const data = await response.json();
-        alert(data.message);
+        showToast(data.message, data.success ? 'success' : 'error');
         document.getElementById('paymentModal').style.display = 'none';
         // 这里应该清除已购买的商品
         loadCart();

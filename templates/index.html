@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARC Raiders Shop</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/toast.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
 </head>
@@ -78,14 +79,21 @@
             <div class="page" id="tradingPage" style="display: none;">
                 <div class="page-header">
                     <h2>交易板</h2>
-                    <div class="filter-group">
-                        <label><input type="checkbox" value="weapon" class="category-filter"> 武器</label>
-                        <label><input type="checkbox" value="armor" class="category-filter"> 护甲</label>
-                        <label><input type="checkbox" value="accessory" class="category-filter"> 饰品</label>
+                    <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="tradingSearch" placeholder="搜索商品名称..." class="search-input" style="flex: 1; min-width: 200px;">
+                        <div class="filter-group">
+                            <label><input type="checkbox" value="weapon" class="category-filter"> 武器</label>
+                            <label><input type="checkbox" value="armor" class="category-filter"> 护甲</label>
+                            <label><input type="checkbox" value="accessory" class="category-filter"> 饰品</label>
+                        </div>
                     </div>
                 </div>
                 <div class="table-container">
-                    <table class="data-table">
+                    <div id="tradingLoading" style="text-align: center; padding: 40px; display: none;">
+                        <div style="color: var(--text-color);">加载中...</div>
+                    </div>
+                    <div id="tradingError" style="text-align: center; padding: 40px; display: none; color: #f44336;"></div>
+                    <table class="data-table" id="tradingTable" style="display: none;">
                         <thead>
                             <tr>
                                 <th>图标</th>
@@ -248,6 +256,7 @@
         </div>
     </div>
     
+    <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

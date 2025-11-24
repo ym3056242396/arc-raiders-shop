@@ -41,6 +41,9 @@ instance/
 .DS_Store
 Thumbs.db
 
+# 开发标记文件
+.browser_opened
+
 # Data files (可选，如果不想提交数据文件)
 # data/*.json
 

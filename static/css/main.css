@@ -229,19 +229,49 @@ body {
 }
 
 .home-btn {
-    padding: 15px 30px;
-    background: rgba(255, 255, 255, 0.2);
+    padding: 16px 32px;
+    background: rgba(255, 255, 255, 0.15);
     color: white;
-    border: 2px solid white;
-    border-radius: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.home-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.home-btn:hover::before {
+    width: 400px;
+    height: 400px;
 }
 
 .home-btn:hover {
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
     color: #667eea;
+    border-color: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transform: translateY(-3px);
+}
+
+.home-btn:active {
+    transform: translateY(-1px);
 }
 
 /* 页面头部 */
@@ -271,13 +301,29 @@ body {
 }
 
 .search-input {
-    padding: 10px;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
     font-size: 14px;
     width: 300px;
     background: var(--card-bg);
     color: var(--text-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.search-input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .search-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
 }
 
 /* 表格 */
@@ -295,9 +341,19 @@ body {
 
 .data-table th,
 .data-table td {
-    padding: 12px;
+    padding: 16px 12px;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.data-table td:last-child {
+    /* 操作列按钮容器 */
+    white-space: nowrap;
+}
+
+.data-table td:last-child .btn {
+    margin: 2px;
 }
 
 .data-table th {
@@ -317,46 +373,126 @@ body {
     border-radius: 5px;
 }
 
+/* 基础按钮样式 */
 .btn {
-    padding: 8px 15px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 14px;
-    transition: all 0.3s;
-    margin: 0 5px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* 主要按钮 - 蓝色渐变 */
 .btn-primary {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
 .btn-primary:hover {
-    background: var(--hover-color);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+    transform: translateY(-2px);
 }
 
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* 危险按钮 - 红色渐变 */
 .btn-danger {
-    background: #f44336;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     color: white;
+    box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
 }
 
 .btn-danger:hover {
-    background: #da190b;
+    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+    box-shadow: 0 6px 16px rgba(245, 87, 108, 0.5);
+    transform: translateY(-2px);
 }
 
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+/* 成功按钮 - 绿色渐变 */
 .btn-success {
-    background: #2196F3;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     color: white;
+    box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
 }
 
 .btn-success:hover {
-    background: #0b7dda;
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    box-shadow: 0 6px 16px rgba(79, 172, 254, 0.5);
+    transform: translateY(-2px);
 }
 
+.btn-success:active {
+    transform: translateY(0);
+}
+
+/* 小按钮 */
 .btn-small {
-    padding: 5px 10px;
+    padding: 6px 12px;
     font-size: 12px;
+    border-radius: 6px;
+    margin: 0 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn-small:hover {
+    transform: translateY(-1px);
+}
+
+/* 大按钮 */
+.btn-large {
+    padding: 14px 32px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn-large:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 /* 分页 */
@@ -368,29 +504,45 @@ body {
 }
 
 .pagination button {
-    padding: 8px 15px;
-    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border: 2px solid var(--border-color);
     background: var(--card-bg);
     color: var(--text-color);
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 40px;
 }
 
-.pagination button:hover {
-    background: var(--primary-color);
+.pagination button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    border-color: var(--primary-color);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
 }
 
 .pagination button.active {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    border-color: var(--primary-color);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    font-weight: 600;
 }
 
 .pagination button:disabled {
-    opacity: 0.5;
+    opacity: 0.4;
     cursor: not-allowed;
+    box-shadow: none;
+}
+
+.pagination button:disabled:hover {
+    transform: none;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
 }
 
 /* 购物车 */
@@ -425,13 +577,32 @@ body {
 }
 
 .quantity-control button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--border-color);
     background: var(--card-bg);
     color: var(--text-color);
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quantity-control button:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+    transform: scale(1.1);
+}
+
+.quantity-control button:active {
+    transform: scale(0.95);
 }
 
 .quantity-control input {
@@ -484,17 +655,34 @@ body {
 
 .chat-input-container {
     display: flex;
-    gap: 10px;
+    gap: 12px;
+    align-items: center;
 }
 
 .chat-input {
     flex: 1;
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
+    padding: 14px 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
     font-size: 14px;
     background: var(--card-bg);
     color: var(--text-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.chat-input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .chat-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
 }
 
 /* 弹框 */
@@ -551,12 +739,28 @@ body {
 
 .form-group input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
     font-size: 14px;
-    background: var(--bg-color);
+    background: var(--card-bg);
     color: var(--text-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-group input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
 }
 
 .avatar-upload {
@@ -590,18 +794,80 @@ body {
 }
 
 .payment-btn {
-    padding: 15px;
-    background: var(--primary-color);
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.payment-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.payment-btn:hover::before {
+    width: 300px;
+    height: 300px;
 }
 
 .payment-btn:hover {
-    background: var(--hover-color);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    transform: translateY(-2px);
+}
+
+.payment-btn:active {
+    transform: translateY(0);
+}
+
+.payment-btn[data-type="alipay"] {
+    background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+    box-shadow: 0 4px 12px rgba(22, 119, 255, 0.4);
+}
+
+.payment-btn[data-type="alipay"]:hover {
+    background: linear-gradient(135deg, #0958d9 0%, #1677ff 100%);
+    box-shadow: 0 6px 20px rgba(22, 119, 255, 0.5);
+}
+
+.payment-btn[data-type="wechat"] {
+    background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+    box-shadow: 0 4px 12px rgba(7, 193, 96, 0.4);
+}
+
+.payment-btn[data-type="wechat"]:hover {
+    background: linear-gradient(135deg, #06ad56 0%, #07c160 100%);
+    box-shadow: 0 6px 20px rgba(7, 193, 96, 0.5);
+}
+
+.payment-btn[data-type="paypal"] {
+    background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
+    box-shadow: 0 4px 12px rgba(0, 112, 186, 0.4);
+}
+
+.payment-btn[data-type="paypal"]:hover {
+    background: linear-gradient(135deg, #003087 0%, #0070ba 100%);
+    box-shadow: 0 6px 20px rgba(0, 112, 186, 0.5);
 }
 
 .theme-options {
@@ -611,22 +877,51 @@ body {
 
 .theme-btn {
     flex: 1;
-    padding: 15px;
-    background: var(--primary-color);
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.theme-btn:hover::before {
+    width: 300px;
+    height: 300px;
 }
 
 .theme-btn:hover {
-    background: var(--hover-color);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
 }
 
 .theme-btn.active {
-    background: var(--hover-color);
-    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 0 20px rgba(79, 172, 254, 0.6), 0 4px 12px rgba(79, 172, 254, 0.4);
+    transform: scale(1.05);
+}
+
+.theme-btn:active {
+    transform: translateY(0) scale(1);
 }
 

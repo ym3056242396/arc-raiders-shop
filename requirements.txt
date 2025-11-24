@@ -7,4 +7,6 @@ python-socketio==5.10.0
 eventlet==0.33.3
 pyinstaller==6.3.0
 watchdog>=3.0.0
+pywebview==5.0.1
+requests>=2.31.0
 
